@@ -1,0 +1,5 @@
+threshold,normal_observations,anomalies_detected,anomaly_percentage
+0.0,7787,948,10.85
+0.02,7484,1251,14.32
+0.05,6968,1767,20.23
+0.08,6258,2477,28.36

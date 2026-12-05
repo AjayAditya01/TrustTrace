@@ -1,0 +1,6 @@
+trees,observed_user_days,anomalous_user_days,incidents_with_anomalies,anomaly_percentage
+50,868,100,44,11.52
+100,868,103,42,11.87
+200,868,92,40,10.6
+300,868,94,44,10.83
+500,868,95,46,10.94

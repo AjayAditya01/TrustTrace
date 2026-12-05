@@ -1,0 +1,26 @@
+# Local environment secrets
+.env
+.env.local
+.env.*.local
+
+# Java / Maven
+backend/target/
+backend/data/
+
+# Node / React / Vite
+frontend/node_modules/
+frontend/dist/
+
+# Python ML Engine
+ml-engine/.venv/
+ml-engine/.pytest_cache/
+**/__pycache__/
+*.pyc
+*.pyo
+
+# IDE & OS
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
