@@ -2,8 +2,10 @@ package com.trusttrace.backend;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.options;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -1650,5 +1652,61 @@ class TrustTraceBackendTests {
         assertThat(dispatched.getTo()).containsExactly("analyst@example.com");
         assertThat(dispatched.getSubject()).contains("Verification Code");
         assertThat(dispatched.getText()).contains("482913").contains("MFA-MAIL-TEST");
+    }
+
+    @Test
+    void corsPreflightAndRequestsAllowVercelFrontendAndConfiguredFrontendCorsUrl() throws Exception {
+        var loginPreflight = mockMvc.perform(options("/api/auth/login")
+                        .header("Origin", "https://trust-trace-eight.vercel.app")
+                        .header("Access-Control-Request-Method", "POST")
+                        .header("Access-Control-Request-Headers", "authorization,content-type"))
+                .andExpect(status().isOk())
+                .andExpect(header().string("Access-Control-Allow-Origin", "https://trust-trace-eight.vercel.app"))
+                .andExpect(header().string("Access-Control-Allow-Credentials", "true"))
+                .andReturn();
+
+        assertThat(loginPreflight.getResponse().getHeader("Access-Control-Allow-Methods"))
+                .contains("GET", "POST", "PUT", "DELETE", "OPTIONS");
+
+        mockMvc.perform(options("/api/auth/me")
+                        .header("Origin", "https://trust-trace-eight.vercel.app")
+                        .header("Access-Control-Request-Method", "GET")
+                        .header("Access-Control-Request-Headers", "authorization,content-type"))
+                .andExpect(status().isOk())
+                .andExpect(header().string("Access-Control-Allow-Origin", "https://trust-trace-eight.vercel.app"))
+                .andExpect(header().string("Access-Control-Allow-Credentials", "true"));
+
+        enqueueHealthyMl();
+        enqueuePrediction(0.08, 0.08, false);
+        var loginRes = mockMvc.perform(post("/api/auth/login")
+                        .header("Origin", "https://trust-trace-eight.vercel.app")
+                        .contentType(org.springframework.http.MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(Map.of(
+                                "email", "admin@trusttrace.local",
+                                "password", "Admin@TrustTrace2026"
+                        ))))
+                .andExpect(status().isOk())
+                .andExpect(header().string("Access-Control-Allow-Origin", "https://trust-trace-eight.vercel.app"))
+                .andExpect(header().string("Access-Control-Allow-Credentials", "true"))
+                .andReturn();
+
+        String token = objectMapper.readTree(loginRes.getResponse().getContentAsString()).get("token").asText();
+        mockMvc.perform(get("/api/auth/me")
+                        .header("Origin", "https://trust-trace-eight.vercel.app")
+                        .header("Authorization", "Bearer " + token))
+                .andExpect(status().isOk())
+                .andExpect(header().string("Access-Control-Allow-Origin", "https://trust-trace-eight.vercel.app"))
+                .andExpect(header().string("Access-Control-Allow-Credentials", "true"));
+
+        var customConfig = new com.trusttrace.backend.config.WebMvcConfig(
+                trustTraceProperties,
+                " \"https://custom-app.example.com/\" , https://staging.example.com "
+        );
+        assertThat(customConfig.resolveAllowedOriginPatterns())
+                .contains(
+                        "https://custom-app.example.com",
+                        "https://staging.example.com",
+                        "https://trust-trace-eight.vercel.app"
+                );
     }
 }
