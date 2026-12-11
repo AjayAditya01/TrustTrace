@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: trusttrace-backend
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: HIBERNATE_DDL_AUTO
+        value: validate
+      - key: H2_CONSOLE_ENABLED
+        value: "false"
+      - key: DB_DRIVER
+        value: org.postgresql.Driver
+      - key: JWT_EXPIRATION_MS
+        value: "86400000"
+      - key: DB_URL
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: YOUTUBE_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
