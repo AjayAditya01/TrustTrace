@@ -124,7 +124,7 @@ export const HOME_COURSES = [
     channelTitle: "3Blue1Brown",
     views: 12500000,
     durationSeconds: 7200,
-    thumbnailUrl: "https://images.unsplash.com/photo-1677442136019-21780efad99a?w=640&q=80",
+    thumbnailUrl: "https://i.ytimg.com/vi/aircAruvnKk/hqdefault.jpg",
     category: "ai",
     level: "Intermediate",
     language: "English",
