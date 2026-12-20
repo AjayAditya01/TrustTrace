@@ -209,7 +209,7 @@ TrustTrace uses automated Git-driven deployment across **GitHub**, **Render**, *
 ## 👥 Project Team & Guide
 
 ### Project Guide
-> **Harsh HN**
+> **Harsha HN**
 
 ### Team Members
 
