@@ -1,70 +1,279 @@
-<div align="center">
+ <div align="center">
 
 # ⚡ TrustTrace
+
 ### AI-Powered Course Discovery & Personalized Learning Workspace
 
-[![Live Frontend](https://img.shields.io/badge/Frontend-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://trusttrace-alpha.vercel.app)
-[![Live Backend](https://img.shields.io/badge/Backend-Render-46E3B7?style=for-the-badge&logo=render&logoColor=black)](https://trusttrace-uw4n.onrender.com)
-[![Database](https://img.shields.io/badge/Database-Supabase_PostgreSQL-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com)
+**Discover smarter. Learn better. Track your progress.**
+
+[![Frontend](https://img.shields.io/badge/Frontend-React%2019-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev)
+[![Backend](https://img.shields.io/badge/Backend-Spring%20Boot-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
 [![Java](https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://openjdk.org)
-[![Spring Boot](https://img.shields.io/badge/Spring_Boot-4.1-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
-[![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev)
-[![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev)
+[![AI](https://img.shields.io/badge/AI-Groq%20API-F55036?style=for-the-badge)](https://groq.com)
+[![Database](https://img.shields.io/badge/Database-PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org)
 
-*Discover curated technical courses, organize playlists, take timestamped notes, generate adaptive AI study plans, and learn faster with Groq AI.*
-
-[🚀 Live App](https://trusttrace-alpha.vercel.app) · [🩺 Backend Health](https://trusttrace-uw4n.onrender.com/api/health) · [📐 Architecture](#-system-architecture) · [🧪 Testing](#-testing)
+[🚀 Live Application](https://trusttrace-alpha.vercel.app) · [⚙️ Backend API](https://trusttrace-uw4n.onrender.com/api/health) · [📚 Documentation](docs/)
 
 </div>
 
 ---
 
-## 📌 Problem Statement
+## 🌟 Overview
 
-College engineering students increasingly rely on YouTube and open online resources for self-directed learning in programming, data structures, AI/ML, and core CS subjects. However, learning directly on open video platforms creates three major bottlenecks:
+**TrustTrace** is an AI-powered personalized learning platform designed to help college students discover technical courses, organize learning resources, and maintain structured study routines.
 
-- **Information Overload & Noise:** Searching for structured, college-level courses often returns clickbait, outdated tutorials, or short uncontextualized clips.
-- **No Personalization:** Generic search results ignore a student's current skill level, target learning goals, and available daily study time.
-- **Fragmented Workflow:** Students constantly juggle video tabs, separate note-taking tools, manual study schedules, and external AI chatbots.
+Finding educational content online is easy. Finding the right content, organizing it effectively, and consistently following a learning plan is much harder.
 
----
+TrustTrace addresses this problem by bringing course discovery, AI-assisted recommendations, playlists, study notes, watch tracking, and adaptive study planning into a unified learning workspace.
 
-## 💡 Proposed Solution
+Instead of switching between multiple applications, students can manage their learning journey from a single platform.
 
-**TrustTrace** brings course discovery, structured planning, and AI-assisted studying into a single distraction-free workspace:
+### The Learning Journey
 
-| Feature | How It Solves the Problem |
-| :--- | :--- |
-| 🔍 **AI-Ranked Discovery** | Queries **YouTube Data API v3**, caches results, and ranks/explains courses using **Groq AI** (`openai/gpt-oss-20b`) with a transparent heuristic fallback. |
-| 🎯 **Personalized Feed** | Tailors recommendations based on saved interests, skills, skill level, and learning goals. |
-| 📅 **Adaptive Study Planner** | Builds week-by-week study plans with scheduled sessions, milestones, rescheduling, skipping, and automatic rebalancing. |
-| 🎬 **Watch & Notes Workspace** | Distraction-free player with persistent per-video study notes, watch history, and completion tracking. |
-| ✨ **AI Study Assistant** | Built-in Groq-powered tutor for explaining concepts, formulas, and course topics on demand. |
-| 📂 **Smart Playlists** | Create, rename, and organize courses into custom learning tracks. |
+**Discover → Understand → Organize → Learn → Track → Improve**
 
 ---
 
-## 🏗 System Architecture
+## 🎯 Problem Statement
+
+Students increasingly depend on online platforms to learn programming, data structures, artificial intelligence, cloud computing, and other technical subjects.
+
+However, conventional self-learning workflows have several limitations:
+
+- **Information Overload:** Search results contain mixed content, tutorials, short videos, and courses of varying quality.
+- **Lack of Personalization:** Generic recommendations may not consider a student's interests, existing skills, or learning goals.
+- **Fragmented Learning:** Students use separate applications for video discovery, notes, playlists, and scheduling.
+- **Poor Study Organization:** Turning a learning goal into a structured and realistic study routine requires manual effort.
+- **Limited Progress Tracking:** Learning resources and progress information are often scattered across different platforms.
+
+TrustTrace aims to make this process more organized, personalized, and manageable.
+
+---
+
+## ✨ Key Features
+
+### 1. 🔍 Intelligent Course Discovery
+
+- Search educational content using YouTube Data API v3.
+- Retrieve real video resources and metadata.
+- Explore courses through a dedicated discovery interface.
+- Apply supported search filters.
+- Receive AI-assisted ranking explanations.
+- Use heuristic fallback behavior when the AI service is unavailable.
+- Cache search results to reduce repeated API requests.
+
+### 2. 🎯 Personalized Recommendations
+
+Recommendations use available learner context, including:
+
+- Learning interests.
+- Existing skills.
+- Skill level.
+- Learning goals.
+- Saved courses.
+- Watch history.
+- Study activity.
+
+The backend combines learner preferences and activity with available course candidates to provide relevant recommendations.
+
+### 3. 📅 Adaptive Study Planner
+
+Convert learning goals into structured study schedules.
+
+Features include:
+
+- Study plan creation.
+- Daily and weekly timelines.
+- Scheduled learning sessions.
+- Learning milestones.
+- Session completion.
+- Session skipping.
+- Session rescheduling.
+- Progress tracking.
+- Schedule rebalancing after missed or overdue sessions.
+
+The scheduling engine uses deterministic backend rules to respect learner constraints. AI can assist with labels and suggestions.
+
+### 4. 🎬 Watch & Learning Workspace
+
+A dedicated environment for continuing courses.
+
+- Embedded YouTube video playback.
+- Course information.
+- Per-video study notes.
+- Watch history.
+- Completion tracking.
+- Learning progress management.
+
+### 5. ✨ AI Study Assistant
+
+A Groq-powered learning assistant that helps students understand technical topics.
+
+It supports:
+
+- Concept explanations.
+- Course-related questions.
+- Technical learning assistance.
+- Additional context for difficult topics.
+
+### 6. 📂 Smart Playlists
+
+Organize educational resources into custom learning collections.
+
+- Create playlists.
+- Rename playlists.
+- Save courses.
+- Organize learning resources.
+- Remove saved items.
+
+### 7. 👤 Profile & Learning Preferences
+
+Maintain a personalized learning profile.
+
+- Manage interests.
+- Update skills.
+- Set skill levels.
+- Define learning goals.
+- Configure preferred study days.
+- Set daily available study time.
+
+---
+
+## 🏗️ System Architecture
+
+TrustTrace follows a client-server architecture with a separate frontend, backend, database, and external API integrations.
 
 ```mermaid
-flowchart LR
-    User["🎓 Student Browser"] -->|HTTPS| Vercel["▲ Vercel CDN & SPA<br/>(React 19 + Vite 8 + Tailwind v4)"]
-    Vercel -->|"/api/* Rewrite Proxy"| Render["☁️ Render Web Service<br/>(Docker: Java 21 + Spring Boot 4.1)"]
-    Render -->|"JDBC (IPv4 Session Pooler + Flyway)"| Supabase[("🐘 Supabase PostgreSQL 17")]
-    Render -->|"Course Search & Metadata"| YouTube["▶ YouTube Data API v3"]
-    Render -->|"AI Ranking, Study Plans & Chat"| Groq["⚡ Groq AI API<br/>(openai/gpt-oss-20b)"]
+flowchart TD
+    U["Student / User"]
+
+    subgraph FRONTEND["Frontend Layer"]
+        R["React 19 + Vite"]
+        UI["Dashboard, Discovery, Watch, Planner, Profile"]
+        R --> UI
+    end
+
+    subgraph BACKEND["Backend Layer"]
+        API["Spring Boot REST API"]
+        AUTH["Spring Security + JWT"]
+        SERVICES["Business Logic & Services"]
+        CLIENTS["YouTube Client / Groq Client"]
+
+        API --> AUTH
+        API --> SERVICES
+        SERVICES --> CLIENTS
+    end
+
+    subgraph DATABASE["Persistence Layer"]
+        DB[("PostgreSQL / H2")]
+        CACHE["Search Cache"]
+    end
+
+    subgraph EXTERNAL["External Services"]
+        YT["YouTube Data API v3"]
+        GQ["Groq AI API"]
+    end
+
+    U --> R
+    R -->|"HTTP / JSON"| API
+    SERVICES --> DB
+    SERVICES --> CACHE
+    CLIENTS --> YT
+    CLIENTS --> GQ
 ```
 
-### Tech Stack
+### Architecture Explanation
+
+| Component | Responsibility |
+|---|---|
+| React Frontend | User interface and interaction |
+| Spring Boot Backend | REST APIs and application logic |
+| Spring Security | Authentication and access control |
+| JWT | Token-based authentication |
+| Spring Data JPA | Database interaction |
+| Flyway | Database schema migrations |
+| H2 | Local development database |
+| PostgreSQL | Production database |
+| YouTube API | Educational video discovery |
+| Groq API | AI-assisted explanations and learning assistance |
+
+### Application Workflow
+
+1. A student opens TrustTrace and searches for a technical topic.
+2. The frontend sends a request to the Spring Boot backend.
+3. The backend validates the request and checks the search cache.
+4. If necessary, YouTube Data API retrieves real video candidates.
+5. The ranking service processes candidate metadata using Groq or heuristic fallback logic.
+6. The frontend displays the resulting course recommendations.
+7. The student can save courses, watch videos, take notes, or create study plans.
+8. Authenticated learning activity is stored in the database and can inform subsequent recommendations.
+
+---
+
+## 🤖 AI & Recommendation Architecture
+
+TrustTrace follows a **hybrid AI approach**.
+
+It combines an external large language model with deterministic backend logic.
+
+### Groq AI Integration
+
+The Groq Chat Completions API supports:
+
+- Course ranking explanations.
+- Personalized recommendation insights.
+- Study-related suggestions.
+- AI learning assistance.
+
+### Deterministic Recommendation & Scheduling Logic
+
+The backend manages important application rules independently of AI.
+
+Examples include:
+
+- Request validation.
+- User ownership verification.
+- Course and activity processing.
+- Study-session scheduling.
+- Session completion and rescheduling.
+- Progress calculations.
+- Fallback recommendation behavior.
+
+### Why Hybrid AI?
+
+Relying entirely on a generative model would make important application behavior difficult to control.
+
+The hybrid approach provides:
+
+- More predictable scheduling.
+- Validated application operations.
+- Better control over retrieved course candidates.
+- Continued functionality when AI requests fail.
+- Separation between AI-generated suggestions and essential business rules.
+
+**Important:** TrustTrace currently integrates an existing AI model through Groq. It does not claim to train a proprietary machine learning model.
+
+---
+
+## 🛠️ Technology Stack
 
 | Layer | Technologies |
-| :--- | :--- |
-| **Frontend** | React 19, Vite 8, React Router 7, Tailwind CSS v4, Axios, Lucide React |
-| **Backend** | Java 21, Spring Boot 4.1, Spring Security (JWT), Spring Data JPA / Hibernate, Flyway |
-| **Database** | H2 (local in-memory dev fallback), Supabase PostgreSQL 17 (production) |
-| **AI & External APIs** | Groq Chat Completions API (`openai/gpt-oss-20b`), YouTube Data API v3 |
-| **Testing** | Vitest, React Testing Library, jsdom (Frontend) · JUnit 5, Spring Boot Test (Backend) |
-| **CI/CD & Cloud** | GitHub, Docker, Render Blueprint (`render.yaml`), Vercel (`frontend/vercel.json`) |
+|---|---|
+| Frontend | React 19, React Router 7 |
+| Build Tool | Vite 8 |
+| Styling | Tailwind CSS v4 |
+| HTTP Client | Axios |
+| Backend | Java 21, Spring Boot 4.1 |
+| Security | Spring Security, JWT, BCrypt |
+| Persistence | Spring Data JPA, Hibernate |
+| Database | H2, PostgreSQL |
+| Migrations | Flyway |
+| AI Integration | Groq Chat Completions API |
+| Video Discovery | YouTube Data API v3 |
+| Frontend Testing | Vitest, React Testing Library, jsdom |
+| Backend Testing | JUnit 5, Spring Boot Test |
+| Containerization | Docker |
+| Deployment | Render, Vercel, Supabase |
 
 ---
 
@@ -72,150 +281,406 @@ flowchart LR
 
 ```text
 TrustTrace/
+│
 ├── backend/
-│   ├── Dockerfile                          # Multi-stage Maven + Temurin 21 JRE image
-│   ├── pom.xml                             # Spring Boot 4.1, JPA, Flyway, JWT, PostgreSQL, H2
-│   ├── mvnw / mvnw.cmd                     # Maven Wrapper
-│   ├── .env.example                        # Backend environment template
+│   ├── Dockerfile
+│   ├── pom.xml
+│   ├── mvnw
+│   ├── mvnw.cmd
+│   ├── .env.example
+│   │
 │   └── src/
 │       ├── main/
 │       │   ├── java/com/skillsift/
-│       │   │   ├── client/                 # GroqClient, YouTubeClient
-│       │   │   ├── config/                 # Security, CORS, ProductionConfigValidator
-│       │   │   ├── controller/             # AiController, AuthController, HealthController,
-│       │   │   │                           # HistoryController, PlaylistController, ProfileController,
-│       │   │   │                           # RecommendationController, SearchController, StudyPlannerController
-│       │   │   ├── dto/                    # Request/Response records & DTOs
-│       │   │   ├── entity/                 # JPA entities
-│       │   │   ├── exception/              # Global exception handling
-│       │   │   ├── repository/             # Spring Data JPA repositories
-│       │   │   ├── security/               # JwtAuthFilter, CustomUserDetailsService
-│       │   │   └── service/                # Core business logic & heuristic fallbacks
+│       │   │   ├── client/
+│       │   │   │   ├── GroqClient.java
+│       │   │   │   └── YouTubeClient.java
+│       │   │   │
+│       │   │   ├── config/
+│       │   │   ├── controller/
+│       │   │   ├── dto/
+│       │   │   ├── exception/
+│       │   │   ├── model/
+│       │   │   ├── repository/
+│       │   │   ├── security/
+│       │   │   └── service/
+│       │   │
 │       │   └── resources/
 │       │       ├── application.properties
+│       │       ├── application-prod.properties
 │       │       └── db/migration/
 │       │           └── V1__baseline_schema.sql
-│       └── test/java/com/skillsift/        # 13 JUnit 5 unit & integration test classes
+│       │
+│       └── test/
+│           └── java/com/skillsift/
+│
 ├── frontend/
 │   ├── package.json
+│   ├── package-lock.json
 │   ├── vite.config.js
-│   ├── vercel.json                         # SPA fallback & /api/* proxy to Render
+│   ├── vercel.json
 │   ├── .env.example
 │   ├── .env.production
+│   │
 │   └── src/
-│       ├── components/                     # Reusable UI components & modals
-│       ├── pages/                          # Dashboard, Discover, MyLearning, Playlists,
-│       │                                   # StudyPlanner, AiAssistant, Profile, Watch
-│       ├── test/                           # 6 Vitest test suites (17 tests)
-│       └── utils/                          # Axios API client & curated fallback catalog
-├── docs/                                   # Architecture.md, Design.md, PRD.md, Rules.md, Structure.md
-└── render.yaml                             # Render Blueprint Infrastructure-as-Code
+│       ├── api/
+│       ├── assets/
+│       ├── components/
+│       ├── context/
+│       ├── hooks/
+│       ├── pages/
+│       ├── test/
+│       └── utils/
+│
+├── docs/
+│   ├── Architecture.md
+│   ├── Design.md
+│   ├── PRD.md
+│   ├── Rules.md
+│   └── Structure.md
+│
+├── render.yaml
+└── README.md
 ```
 
 ---
 
-## 🗄 Database Schema
+## 🗄️ Database Design
 
-Managed automatically by **Flyway** via [V1__baseline_schema.sql](backend/src/main/resources/db/migration/V1__baseline_schema.sql):
+TrustTrace uses relational persistence through Spring Data JPA and Hibernate.
 
-- `users` — Student accounts and `BCrypt`-hashed credentials
-- `learning_preferences` — Interests, skills, skill level, learning goal, and daily study minutes
-- `playlists` & `playlist_items` — Saved course playlists and video entries
-- `watch_history` — Watched courses and completion state
-- `video_notes` — Per-user, per-video study notes
-- `search_cache` — Cached YouTube + AI search results
-- `study_plans`, `study_sessions`, & `learning_milestones` — AI-generated study schedules and progress
+Flyway manages the initial database schema through:
+
+`V1__baseline_schema.sql`
+
+### Principal Database Entities
+
+| Entity | Purpose |
+|---|---|
+| `users` | User accounts and password hashes |
+| `learning_preferences` | Interests, skills, goals and study preferences |
+| `playlists` | User-created learning collections |
+| `playlist_items` | Saved course and video entries |
+| `watch_history` | Viewing history and completion state |
+| `video_notes` | Per-video study notes |
+| `search_cache` | Cached course-search responses |
+| `study_plans` | Learning plans and target dates |
+| `study_sessions` | Scheduled study activities |
+| `learning_milestones` | Progress milestones |
+
+### Database Configuration
+
+- **Local development:** H2 in-memory database.
+- **Production configuration:** PostgreSQL through Supabase.
+
+The local H2 database is in-memory, so its data does not persist after a backend restart.
+
+---
+
+## 🔐 Security
+
+Security is an important part of the TrustTrace architecture.
+
+Implemented security mechanisms include:
+
+- JWT-based authentication.
+- BCrypt password hashing.
+- Protected backend endpoints.
+- Server-side user ownership validation.
+- Request validation.
+- Environment-based API credentials.
+- Restricted production CORS configuration.
+- Production configuration validation.
+- Authentication rate limiting.
+- AI request rate limiting.
+
+### Secret Management
+
+Sensitive credentials must remain on the backend.
+
+Examples:
+
+- `GROQ_API_KEY`
+- `YOUTUBE_API_KEY`
+- `JWT_SECRET`
+- `DB_PASSWORD`
+
+Never commit actual API keys, passwords, or secret values to GitHub.
 
 ---
 
 ## 🚀 Local Development Setup
 
-### Prerequisites
-- **Java 21+**
-- **Node.js 20+** & **npm**
-- **YouTube Data API v3 Key** & **Groq API Key**
+Follow these instructions to run TrustTrace locally.
 
-### 1. Configure `backend/.env`
-Create `backend/.env` (ignored by Git):
+### Prerequisites
+
+Install:
+
+- Java 21
+- Node.js 20+
+- npm
+- Git
+- YouTube Data API v3 key
+- Groq API key
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/AjayAditya01/TrustTrace.git
+cd TrustTrace
+```
+
+### 2. Configure Backend Environment Variables
+
+Navigate to the backend directory:
+
+```bash
+cd backend
+```
+
+Create a `.env` file using `.env.example` as the reference.
+
+Configure:
+
 ```env
 YOUTUBE_API_KEY=your_youtube_api_key
 GROQ_API_KEY=your_groq_api_key
-
-# Optional: omit DB_* to use local H2 in-memory DB, or connect to Supabase PostgreSQL:
-# DB_URL=jdbc:postgresql://aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres?sslmode=require
-# DB_USERNAME=postgres.<project-ref>
-# DB_PASSWORD=your_supabase_password
-# DB_DRIVER=org.postgresql.Driver
-# JWT_SECRET=your_min_32_byte_base64_secret
 ```
 
-### 2. Start Backend (`http://localhost:8090`)
+For local development, H2 can be used without PostgreSQL credentials.
+
+For PostgreSQL, configure the appropriate database connection variables:
+
+```env
+DB_URL=your_jdbc_database_url
+DB_USERNAME=your_database_username
+DB_PASSWORD=your_database_password
+DB_DRIVER=org.postgresql.Driver
+JWT_SECRET=your_strong_jwt_secret
+```
+
+Do not commit this file.
+
+### 3. Start the Backend
+
+On Windows PowerShell:
+
 ```powershell
-cd backend
-Get-Content .env | ForEach-Object { if ($_ -match '^([^#=]+)=(.*)$') { [Environment]::SetEnvironmentVariable($matches[1].Trim(), $matches[2].Trim(), 'Process') } }
+Get-Content .env | ForEach-Object {
+    if ($_ -match '^([^#=]+)=(.*)$') {
+        [Environment]::SetEnvironmentVariable(
+            $matches[1].Trim(),
+            $matches[2].Trim(),
+            'Process'
+        )
+    }
+}
+
 .\mvnw.cmd spring-boot:run
 ```
 
-### 3. Start Frontend (`http://localhost:5173`)
-```powershell
+Backend:
+
+`http://localhost:8090`
+
+Health endpoint:
+
+`http://localhost:8090/api/health`
+
+### 4. Start the Frontend
+
+Open a separate terminal:
+
+```bash
 cd frontend
 npm install
 npm run dev
 ```
 
+Frontend:
+
+`http://localhost:5173`
+
+The frontend uses the configured local backend API URL.
+
+### 5. Verify the Application
+
+Open the frontend in your browser and verify that:
+
+- The application loads.
+- Registration and login work.
+- The backend health endpoint responds.
+- Authenticated pages are accessible.
+- Course discovery and learning features are available according to the configured external services.
+
 ---
 
 ## 🧪 Testing
 
-### Frontend Suite (`Vitest` + `React Testing Library`)
-```powershell
+TrustTrace includes frontend and backend automated test suites.
+
+### Frontend Testing
+
+**Tools:** Vitest, React Testing Library, jsdom.
+
+Run:
+
+```bash
 cd frontend
 npm test
 ```
-**6 test suites · 17 tests:**
-- `AuthFlow.test.jsx` — Login modal, JWT persistence, and logout
-- `Discover.test.jsx` — Search validation, duration filtering, and transparent AI fallback notice
-- `PlaylistsAndLearning.test.jsx` — Playlist creation, renaming, and deletion
-- `StudyPlanner.test.jsx` — Study plan generation, daily/weekly views, completion, rescheduling, skipping, and rebalancing
-- `Profile.test.jsx` — User stats, profile updates, and learning preferences
-- `WatchAndAi.test.jsx` — Watch history, notes CRUD, AI video explanation, and Groq error handling
 
-### Backend Suite (`JUnit 5` + `Spring Boot Test`)
+Documented coverage:
+
+| Test Suite | Coverage |
+|---|---|
+| AuthFlow | Registration, login, JWT persistence and logout |
+| Discover | Search validation, filters and AI fallback |
+| PlaylistsAndLearning | Playlist management |
+| StudyPlanner | Scheduling, completion, skipping and rescheduling |
+| Profile | Profile information and learning preferences |
+| WatchAndAi | Watch history, notes and AI interactions |
+
+**Documented test coverage: 6 suites and 17 tests.**
+
+### Backend Testing
+
+**Tools:** JUnit 5, Spring Boot Test.
+
+Run:
+
 ```powershell
 cd backend
 .\mvnw.cmd test
 ```
-**13 test classes:**
-`ApiIntegrationTest`, `BackendApplicationTests`, `GroqClientTest`, `YouTubeClientTest`, `ProductionConfigValidatorTest`, `AuthServiceTest`, `HistoryServiceTest`, `PlaylistServiceTest`, `ProfileServiceTest`, `RecommendationEvaluationTest`, `RecommendationServiceTest`, `SearchServiceTest`, `StudyPlannerServiceTest`
+
+Backend tests cover:
+
+- API integration.
+- Authentication.
+- Groq client behavior.
+- YouTube client behavior.
+- Production configuration.
+- Profile management.
+- Playlist management.
+- Recommendation logic.
+- Search and caching.
+- Study planner functionality.
+- Watch history.
+
+**Documented coverage: 13 backend test classes.**
+
+Test counts describe the documented test suite and are not a guarantee of a fresh execution or live third-party service availability.
 
 ---
 
-## ⚙ CI/CD & Production Deployment
+## ☁️ Deployment Architecture
 
-TrustTrace uses automated Git-driven deployment across **GitHub**, **Render**, **Vercel**, and **Supabase**:
+TrustTrace includes deployment configuration for a cloud-based environment.
 
-1. **Database — Supabase PostgreSQL:**
-   - Schema versioned with Flyway (`V1__baseline_schema.sql`) and validated on boot (`HIBERNATE_DDL_AUTO=validate`).
-   - Connected over IPv4 via Supabase's Session Pooler (`aws-0-ap-northeast-1.pooler.supabase.com:5432`).
-2. **Backend — Render Blueprint (`render.yaml`):**
-   - Pushes to `main` trigger a multi-stage Docker build (`backend/Dockerfile`) with Maven and Eclipse Temurin 21 JRE.
-   - Health monitored at `/api/health`; `ProductionConfigValidator` enforces a strong `JWT_SECRET` (≥ 32 bytes) and strict `FRONTEND_URL` CORS origins.
-3. **Frontend — Vercel (`frontend/vercel.json`):**
-   - Built with `npm run build` (`dist/`).
-   - Proxies `/api/:path*` to `https://trusttrace-uw4n.onrender.com/api/:path*` and rewrites SPA routes to `/index.html`.
+| Component | Platform | Responsibility |
+|---|---|---|
+| Frontend | Vercel | React application hosting |
+| Backend | Render | Spring Boot application hosting |
+| Database | Supabase | PostgreSQL persistence |
+| Source Control | GitHub | Version control |
+
+### Deployment Configuration
+
+**Frontend: Vercel**
+
+- Vite production build.
+- Static application hosting.
+- SPA routing support.
+- API proxy configuration through `vercel.json`.
+
+**Backend: Render**
+
+- Docker-based Java deployment.
+- Spring Boot application.
+- Production configuration validation.
+- Health endpoint monitoring.
+
+**Database: Supabase**
+
+- PostgreSQL database.
+- Flyway schema migration.
+- Persistent application records.
+
+### Deployment Endpoints
+
+- Frontend: https://trusttrace-alpha.vercel.app
+- Backend health: https://trusttrace-uw4n.onrender.com/api/health
+
+Live availability depends on the current hosting configuration and service status.
 
 ---
 
-## 👥 Project Team & Guide
+## 🔮 Future Enhancements
 
-### Project Guide
-> **Harsha HN**
+Potential improvements include:
 
-### Team Members
+1. **Advanced Recommendation Evaluation:** Measure recommendation relevance using real student feedback and repeatable evaluation methods.
+2. **Skill Assessment:** Introduce quizzes and topic-level assessments to understand learner proficiency.
+3. **Course Quality Analysis:** Incorporate course recency, prerequisites, transcript coverage and content continuity.
+4. **Improved Study Adaptation:** Refine study schedules using observed completion patterns and time-on-task data.
+5. **Accessibility:** Expand caption support, keyboard navigation and screen-reader compatibility.
+6. **Learning Analytics:** Provide richer insights into study consistency and progress.
+7. **Monitoring:** Introduce improved API quota tracking, cache observability and service monitoring.
 
-| Name | USN |
-| :--- | :--- |
-| **Aditya Kumar** | `1DT25CS014` |
-| **Aishwarya M** | `1DT25CS017` |
-| **Ajay Aditya Reddy B S** | `1DT25CS018` |
-| **Akshay V** | `1DT25CS021` |
+---
+
+## ⚖️ Limitations
+
+- Course discovery depends on YouTube API availability and quota.
+- AI-assisted features depend on the availability and behavior of Groq.
+- Recommendation quality depends on available learner information and course metadata.
+- The project does not currently establish measured improvements in student learning outcomes.
+- TrustTrace does not provide formal educational accreditation or certify third-party courses.
+
+---
+
+## 📚 Documentation
+
+Additional project documentation is available in the `docs/` directory.
+
+| Document | Description |
+|---|---|
+| [Architecture](docs/Architecture.md) | System architecture |
+| [Design](docs/Design.md) | Application design |
+| [PRD](docs/PRD.md) | Product requirements |
+| [Rules](docs/Rules.md) | Project rules |
+| [Structure](docs/Structure.md) | Repository structure |
+
+---
+
+## 👥 Project Team
+
+**Project:** TrustTrace  
+**Institution:** Dayananda Sagar Academy of Technology & Management  
+**Department:** Computer Science and Engineering  
+**Academic Year:** 2026–2027
+
+**Project Guide:** Harsha HN
+
+| Team Member | USN |
+|---|---|
+| Aditya Kumar | 1DT25CS014 |
+| Aishwarya M | 1DT25CS017 |
+| Ajay Aditya Reddy B S | 1DT25CS018 |
+| Akshay V | 1DT25CS021 |
+
+---
+
+<div align="center">
+
+### ⚡ TrustTrace
+
+**One workspace. A more structured learning journey.**
+
+Built with React, Java, Spring Boot, and AI-assisted learning technology.
+
+[GitHub Repository](https://github.com/AjayAditya01/TrustTrace)
+
+</div>
