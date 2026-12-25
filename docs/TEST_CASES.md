@@ -8,8 +8,8 @@
 - Use synthetic accounts and provider stubs/test credentials.
 - For authenticated cases, obtain a valid JWT through the documented registration/login flow.
 - Record the build/commit, environment, browser/API client, timestamp and evidence for every execution.
-- \`Actual result\` remains \`Pending execution\` until a tester records observed behavior.
-- \`Status\` values: \`Not Run\`, \`Pass\`, \`Fail\`. Use a separate execution log for Blocked cases if the project adopts that status.
+- `Actual result` remains `Pending execution` until a tester records observed behavior.
+- `Status` values: `Not Run`, `Pass`, `Fail`. Use a separate execution log for Blocked cases if the project adopts that status.
 
 ## A. Authentication
 
@@ -18,7 +18,7 @@
 - **Test scenario:** Create a new account using valid name, email and password with optional education/college.
 - **Preconditions:** Email is not registered; API and test database are available.
 - **Test steps:**
-  1. Submit \`POST /api/auth/register\` with a valid name, valid email, password of at least six characters and optional profile fields.
+  1. Submit `POST /api/auth/register` with a valid name, valid email, password of at least six characters and optional profile fields.
   2. Inspect HTTP status and JSON response.
   3. Query the account through the supported login/profile flow.
 - **Expected result:** HTTP 201; response contains token and public user fields; password is not returned; account can authenticate.
@@ -53,7 +53,7 @@
 - **Test scenario:** Authenticate an existing user with correct email and password.
 - **Preconditions:** User account exists and password is known to tester.
 - **Test steps:**
-  1. Submit \`POST /api/auth/login\` with valid credentials.
+  1. Submit `POST /api/auth/login` with valid credentials.
   2. Inspect status and response fields.
   3. Use returned token on a protected endpoint.
 - **Expected result:** HTTP 200; response contains JWT and public profile fields; protected request is accepted.
@@ -100,7 +100,7 @@
 - **Test scenario:** Request protected endpoints without Authorization header.
 - **Preconditions:** Backend is running.
 - **Test steps:**
-  1. Call \`GET /api/playlists\`, \`GET /api/history\` and \`GET /api/profile\` without a token.
+  1. Call `GET /api/playlists`, `GET /api/history` and `GET /api/profile` without a token.
   2. Inspect each response.
 - **Expected result:** Protected requests return HTTP 401; public endpoints such as health and search remain accessible according to the API contract.
 - **Actual result:** Pending execution.
@@ -149,7 +149,7 @@
 - **Test scenario:** Search a non-empty topic such as Java collections.
 - **Preconditions:** YouTube API test stub/credentials configured; backend available.
 - **Test steps:**
-  1. Call \`GET /api/search?q=Java%20collections&level=All&lang=en\`.
+  1. Call `GET /api/search?q=Java%20collections&level=All&lang=en`.
   2. Inspect returned course array and metadata.
 - **Expected result:** HTTP 200 with course result objects containing real provider video identifiers and available metadata; response follows documented schema.
 - **Actual result:** Pending execution.
@@ -157,10 +157,10 @@
 
 ### TC-DISC-002 — Handle empty search query
 - **Feature/module:** Course Discovery / Search validation
-- **Test scenario:** Search with omitted or empty \`q\`.
+- **Test scenario:** Search with omitted or empty `q`.
 - **Preconditions:** Backend available.
 - **Test steps:**
-  1. Call \`GET /api/search\` and \`GET /api/search?q=\`.
+  1. Call `GET /api/search` and `GET /api/search?q=`.
   2. Inspect response and provider calls.
 - **Expected result:** Application follows the documented default-empty-query behavior safely; it must not crash or fabricate course results. Record the precise observed contract.
 - **Actual result:** Pending execution.
@@ -171,8 +171,8 @@
 - **Test scenario:** Supply unexpected level/language values.
 - **Preconditions:** Search endpoint available.
 - **Test steps:**
-  1. Call search with an unsupported \`level\` value.
-  2. Call search with an unexpected \`lang\` value.
+  1. Call search with an unsupported `level` value.
+  2. Call search with an unexpected `lang` value.
   3. Inspect response and filtering behavior.
 - **Expected result:** Request is handled safely and consistently; no server error or malformed result. Exact normalization/rejection behavior must match implementation.
 - **Actual result:** Pending execution.
@@ -183,7 +183,7 @@
 - **Test scenario:** Filter course results for Beginner level.
 - **Preconditions:** Controlled result fixture includes multiple levels.
 - **Test steps:**
-  1. Search with \`level=Beginner\`.
+  1. Search with `level=Beginner`.
   2. Inspect each returned course's level and UI filter state.
 - **Expected result:** Returned/displayed results respect the selected level according to search service behavior.
 - **Actual result:** Pending execution.
@@ -194,7 +194,7 @@
 - **Test scenario:** Search using a selected language.
 - **Preconditions:** Controlled provider fixture contains distinguishable language metadata.
 - **Test steps:**
-  1. Search with a supported language code such as \`lang=en\`.
+  1. Search with a supported language code such as `lang=en`.
   2. Inspect results and selected filter.
 - **Expected result:** Search service applies the requested language behavior and renders consistent results.
 - **Actual result:** Pending execution.
@@ -278,9 +278,9 @@
 - **Test scenario:** Ask a relevant question about a selected course.
 - **Preconditions:** Authenticated user; Groq stub returns valid structured response.
 - **Test steps:**
-  1. Submit \`POST /api/ai/study\` with a non-empty question and optional course/video context.
+  1. Submit `POST /api/ai/study` with a non-empty question and optional course/video context.
   2. Inspect response fields.
-- **Expected result:** HTTP 200 with documented study response fields (\`ref\`, \`body\`, \`code\`, \`followUps\`, \`model\`) populated according to the response.
+- **Expected result:** HTTP 200 with documented study response fields (`ref`, `body`, `code`, `followUps`, `model`) populated according to the response.
 - **Actual result:** Pending execution.
 - **Status:** Not Run
 
@@ -289,7 +289,7 @@
 - **Test scenario:** Submit blank or whitespace-only question.
 - **Preconditions:** Authenticated user.
 - **Test steps:**
-  1. Submit \`POST /api/ai/study\` with empty question.
+  1. Submit `POST /api/ai/study` with empty question.
   2. Repeat with whitespace-only question.
   3. Inspect validation response.
 - **Expected result:** Request is rejected as invalid (HTTP 400 according to validation contract); Groq is not called.
@@ -347,7 +347,7 @@
 - **Test scenario:** Request explanation for a course with context.
 - **Preconditions:** Authenticated user; Groq stub returns valid explanation response.
 - **Test steps:**
-  1. Submit \`POST /api/ai/explain\` with course/video details.
+  1. Submit `POST /api/ai/explain` with course/video details.
   2. Inspect response and frontend rendering.
 - **Expected result:** Valid explanation is returned and displayed in the expected UI state; errors are surfaced if provider fails.
 - **Actual result:** Pending execution.
@@ -360,7 +360,7 @@
 - **Test scenario:** Create a playlist with a valid name.
 - **Preconditions:** Authenticated user.
 - **Test steps:**
-  1. Submit create request through UI or \`POST /api/playlists\`.
+  1. Submit create request through UI or `POST /api/playlists`.
   2. Retrieve playlist collection.
 - **Expected result:** Playlist is created for the authenticated user and appears in collection.
 - **Actual result:** Pending execution.
@@ -383,7 +383,7 @@
 - **Test scenario:** Change playlist name.
 - **Preconditions:** Authenticated user owns an existing playlist.
 - **Test steps:**
-  1. Submit \`PUT /api/playlists/{id}\` with a valid new name.
+  1. Submit `PUT /api/playlists/{id}` with a valid new name.
   2. Retrieve playlist.
 - **Expected result:** Playlist name is updated and persists after reload; playlist items remain associated.
 - **Actual result:** Pending execution.
@@ -394,7 +394,7 @@
 - **Test scenario:** Delete an owned playlist.
 - **Preconditions:** Authenticated user owns a playlist with at least one item.
 - **Test steps:**
-  1. Submit \`DELETE /api/playlists/{id}\`.
+  1. Submit `DELETE /api/playlists/{id}`.
   2. Retrieve playlist collection and attempt to retrieve deleted playlist.
 - **Expected result:** Playlist is no longer available to owner; playlist items are removed according to database cascade behavior.
 - **Actual result:** Pending execution.
@@ -405,7 +405,7 @@
 - **Test scenario:** Add valid YouTube course metadata to owned playlist.
 - **Preconditions:** Authenticated user owns playlist; course has video ID and required title fields.
 - **Test steps:**
-  1. Submit \`POST /api/playlists/{id}/items\` with course details.
+  1. Submit `POST /api/playlists/{id}/items` with course details.
   2. Retrieve playlist details.
 - **Expected result:** Item is associated with the playlist and appears in returned items.
 - **Actual result:** Pending execution.
@@ -416,7 +416,7 @@
 - **Test scenario:** Remove an existing playlist item.
 - **Preconditions:** Authenticated user owns playlist containing target item.
 - **Test steps:**
-  1. Submit \`DELETE /api/playlists/{id}/items/{itemId}\`.
+  1. Submit `DELETE /api/playlists/{id}/items/{itemId}`.
   2. Retrieve playlist.
 - **Expected result:** Target item is absent; other playlist items remain unchanged.
 - **Actual result:** Pending execution.
@@ -454,7 +454,7 @@
 - **Preconditions:** Authenticated user; valid video metadata.
 - **Test steps:**
   1. Open the video using the application flow.
-  2. Inspect \`GET /api/history\`.
+  2. Inspect `GET /api/history`.
   3. Verify video ID/title/channel and watched timestamp.
 - **Expected result:** History contains the watched video associated with current user and appropriate metadata/timestamp.
 - **Actual result:** Pending execution.
@@ -465,7 +465,7 @@
 - **Test scenario:** Mark a history item as completed.
 - **Preconditions:** Authenticated user has history entry for target video.
 - **Test steps:**
-  1. Submit \`PUT /api/history/{videoId}/complete\`.
+  1. Submit `PUT /api/history/{videoId}/complete`.
   2. Retrieve history.
 - **Expected result:** Target history entry reports completed state; unrelated entries are unchanged.
 - **Actual result:** Pending execution.
@@ -476,8 +476,8 @@
 - **Test scenario:** Create/update notes for a video.
 - **Preconditions:** Authenticated user; valid video ID.
 - **Test steps:**
-  1. Submit \`POST /api/profile/notes/{videoId}\` with note content.
-  2. Retrieve \`GET /api/profile/notes/{videoId}\`.
+  1. Submit `POST /api/profile/notes/{videoId}` with note content.
+  2. Retrieve `GET /api/profile/notes/{videoId}`.
   3. Update the note and retrieve again.
 - **Expected result:** Note is persisted per user/video; updated content is returned after reload.
 - **Actual result:** Pending execution.
@@ -488,7 +488,7 @@
 - **Test scenario:** Delete saved notes for a video.
 - **Preconditions:** Authenticated user has a note for target video.
 - **Test steps:**
-  1. Submit \`DELETE /api/profile/notes/{videoId}\`.
+  1. Submit `DELETE /api/profile/notes/{videoId}`.
   2. Retrieve note and notes collection.
 - **Expected result:** Deleted note is no longer returned; other video notes remain.
 - **Actual result:** Pending execution.
@@ -549,7 +549,7 @@
 - **Test scenario:** Mark an upcoming session completed.
 - **Preconditions:** Authenticated user owns plan and session.
 - **Test steps:**
-  1. Submit \`PUT /api/study-plans/{planId}/sessions/{sessionId}/complete\`.
+  1. Submit `PUT /api/study-plans/{planId}/sessions/{sessionId}/complete`.
   2. Retrieve plan/timeline.
 - **Expected result:** Session status changes to completed and updated state is persisted; related milestone progress reflects implementation rules.
 - **Actual result:** Pending execution.
@@ -560,7 +560,7 @@
 - **Test scenario:** Skip an upcoming session.
 - **Preconditions:** Authenticated user owns plan and session.
 - **Test steps:**
-  1. Submit \`PUT /api/study-plans/{planId}/sessions/{sessionId}/skip\`.
+  1. Submit `PUT /api/study-plans/{planId}/sessions/{sessionId}/skip`.
   2. Retrieve plan.
 - **Expected result:** Session transitions to the implementation's skipped status and is not incorrectly reported as completed.
 - **Actual result:** Pending execution.
@@ -571,7 +571,7 @@
 - **Test scenario:** Move a session to a valid new date.
 - **Preconditions:** Authenticated user owns plan/session; target date is valid under planner rules.
 - **Test steps:**
-  1. Submit \`PUT /api/study-plans/{planId}/sessions/{sessionId}/reschedule\` with target date.
+  1. Submit `PUT /api/study-plans/{planId}/sessions/{sessionId}/reschedule` with target date.
   2. Retrieve timeline.
 - **Expected result:** Session scheduled date is updated and persisted; other sessions are not unintentionally changed.
 - **Actual result:** Pending execution.
@@ -582,7 +582,7 @@
 - **Test scenario:** Rebalance an existing plan after missed/changed sessions.
 - **Preconditions:** Authenticated user owns plan with pending/missed sessions.
 - **Test steps:**
-  1. Submit \`PUT /api/study-plans/{id}/rebalance\`.
+  1. Submit `PUT /api/study-plans/{id}/rebalance`.
   2. Retrieve timeline and compare session dates/workload.
 - **Expected result:** Planner recalculates eligible pending work according to its rules while preserving completed work and plan ownership.
 - **Actual result:** Pending execution.
