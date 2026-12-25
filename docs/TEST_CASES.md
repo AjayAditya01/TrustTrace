@@ -628,7 +628,7 @@
 
 | Metric | Current value |
 |---|---:|
-| Total documented cases | 50 |
+| Total documented cases | 52 |
 | Pass | 0 (not yet executed) |
 | Fail | 0 (not yet executed) |
 | Not Run | 50 |
