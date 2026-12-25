@@ -2,17 +2,17 @@
 
 **Document type:** Software Test Strategy  
 **Project:** TrustTrace (AI-assisted course discovery and study planning)  
-**Branch:** \`docs/testing-quality\`  
-**Review baseline:** Repository \`main\` source and documentation inspected for this contribution  
+**Branch:** `docs/testing-quality`  
+**Review baseline:** Repository `main` source and documentation inspected for this contribution  
 **Status:** Strategy; execution results are not asserted by this document
 
 ## 1. Project testing overview
 
 TrustTrace is a full-stack learning application. Its React 19/Vite frontend communicates with a Java 21/Spring Boot REST API. The backend uses Spring Security with stateless JWT authentication, Spring Data JPA/Hibernate, Flyway-managed schema, and H2/PostgreSQL database support. Course discovery uses the YouTube Data API v3; ranking, explanations, study assistance and selected study-planning labels can use the Groq Chat Completions API. Recommendation and ranking paths include heuristic/rule-based fallback behavior.
 
-The repository contains six frontend test files under \`frontend/src/test/\` using Vitest, React Testing Library, user-event and jsdom. It contains thirteen backend test classes under \`backend/src/test/java/com/skillsift/\`, using JUnit 5, Spring Boot test support, Mockito and MockRestServiceServer. These are existing test assets, not a claim that they were executed or that all tests pass during this documentation task.
+The repository contains six frontend test files under `frontend/src/test/` using Vitest, React Testing Library, user-event and jsdom. It contains thirteen backend test classes under `backend/src/test/java/com/skillsift/`, using JUnit 5, Spring Boot test support, Mockito and MockRestServiceServer. These are existing test assets, not a claim that they were executed or that all tests pass during this documentation task.
 
-The API contract is documented in \`docs/API_DOCUMENTATION.md\`; database structure in \`docs/DATABASE_SCHEMA.md\`; security controls and configuration-sensitive observations in \`docs/SECURITY_ANALYSIS.md\`. Those documents and the implementation are the primary references when expected behavior is refined.
+The API contract is documented in `docs/API_DOCUMENTATION.md`; database structure in `docs/DATABASE_SCHEMA.md`; security controls and configuration-sensitive observations in `docs/SECURITY_ANALYSIS.md`. Those documents and the implementation are the primary references when expected behavior is refined.
 
 ## 2. Testing objectives
 
@@ -53,7 +53,7 @@ The API contract is documented in \`docs/API_DOCUMENTATION.md\`; database struct
 
 ### 4.1 Unit testing
 
-**Frontend:** Use Vitest for isolated component/page behavior and React Testing Library for user-observable outcomes. Use \`user-event\` for realistic interactions. Mock API modules and browser-dependent integrations at the boundary. Assert rendered states, accessible controls, navigation and request arguments rather than private implementation details.
+**Frontend:** Use Vitest for isolated component/page behavior and React Testing Library for user-observable outcomes. Use `user-event` for realistic interactions. Mock API modules and browser-dependent integrations at the boundary. Assert rendered states, accessible controls, navigation and request arguments rather than private implementation details.
 
 **Backend:** Use JUnit 5 and Mockito for service rules, ownership checks, DTO-related behavior and fallback logic. Keep tests deterministic by controlling repository/client responses. Test both success and failure branches, including null/empty data, invalid values and boundary conditions.
 
@@ -79,16 +79,16 @@ Run the complete frontend and backend test suites after changes to shared API cl
 
 ### 4.5 API testing
 
-Use the API contract in \`docs/API_DOCUMENTATION.md\` as the endpoint inventory. Verify HTTP method, path, authentication requirement, request validation, status code, response schema, ownership behavior and error body. Test missing/invalid bearer token, malformed JSON, invalid IDs, empty values, boundary lengths and repeated operations.
+Use the API contract in `docs/API_DOCUMENTATION.md` as the endpoint inventory. Verify HTTP method, path, authentication requirement, request validation, status code, response schema, ownership behavior and error body. Test missing/invalid bearer token, malformed JSON, invalid IDs, empty values, boundary lengths and repeated operations.
 
 Important endpoint groups include:
-- Public: \`POST /api/auth/register\`, \`POST /api/auth/login\`, \`GET /api/search\`, \`GET /api/health\`, \`GET /\`.
-- AI: \`POST /api/ai/study\`, \`POST /api/ai/explain\`.
-- Recommendations: \`GET /api/recommendations\`, \`POST /api/recommendations/refresh\`.
-- Playlists: \`/api/playlists\` and \`/api/playlists/{id}/items\`.
-- History: \`/api/history\` and \`/api/history/{videoId}/complete\`.
-- Profile/preferences/notes: \`/api/profile\`, \`/api/profile/preferences\`, \`/api/profile/notes\`.
-- Study planner: \`/api/study-plans\`, timeline, rebalance and session complete/reschedule/skip routes.
+- Public: `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/search`, `GET /api/health`, `GET /`.
+- AI: `POST /api/ai/study`, `POST /api/ai/explain`.
+- Recommendations: `GET /api/recommendations`, `POST /api/recommendations/refresh`.
+- Playlists: `/api/playlists` and `/api/playlists/{id}/items`.
+- History: `/api/history` and `/api/history/{videoId}/complete`.
+- Profile/preferences/notes: `/api/profile`, `/api/profile/preferences`, `/api/profile/notes`.
+- Study planner: `/api/study-plans`, timeline, rebalance and session complete/reschedule/skip routes.
 
 ### 4.6 Authentication and authorization testing
 
@@ -134,15 +134,15 @@ Record browser/version, viewport, account role, build/commit, test data, exact s
 
 ## 5. Frontend testing strategy
 
-**Stack confirmed in \`frontend/package.json\`:** React 19, Vite 8, React Router 7, Axios, Tailwind CSS v4, lucide-react; Vitest 5, React Testing Library 16, user-event 14, jest-dom 8 and jsdom 31. Oxlint is the configured linter.
+**Stack confirmed in `frontend/package.json`:** React 19, Vite 8, React Router 7, Axios, Tailwind CSS v4, lucide-react; Vitest 5, React Testing Library 16, user-event 14, jest-dom 8 and jsdom 31. Oxlint is the configured linter.
 
 Existing frontend test files:
-- \`AuthFlow.test.jsx\`
-- \`Discover.test.jsx\`
-- \`PlaylistsAndLearning.test.jsx\`
-- \`Profile.test.jsx\`
-- \`StudyPlanner.test.jsx\`
-- \`WatchAndAi.test.jsx\`
+- `AuthFlow.test.jsx`
+- `Discover.test.jsx`
+- `PlaylistsAndLearning.test.jsx`
+- `Profile.test.jsx`
+- `StudyPlanner.test.jsx`
+- `WatchAndAi.test.jsx`
 
 Priorities:
 1. Authentication context, token persistence, route access and API error display.
@@ -157,14 +157,14 @@ Prefer role/label/text queries; avoid brittle selectors. Mock network modules at
 
 ## 6. Backend testing strategy
 
-**Stack confirmed in \`backend/pom.xml\`:** Java 21, Spring Boot 4.1.0 parent, Spring MVC, Spring Security, Spring Data JPA, Jakarta validation, Flyway, PostgreSQL and H2 runtime drivers, JJWT 0.12.6, Jackson, and Spring Boot test support. Maven is the backend build tool.
+**Stack confirmed in `backend/pom.xml`:** Java 21, Spring Boot 4.1.0 parent, Spring MVC, Spring Security, Spring Data JPA, Jakarta validation, Flyway, PostgreSQL and H2 runtime drivers, JJWT 0.12.6, Jackson, and Spring Boot test support. Maven is the backend build tool.
 
 Existing backend test classes:
-- \`ApiIntegrationTest\`, \`BackendApplicationTests\`
-- \`client/GroqClientTest\`, \`client/YouTubeClientTest\`
-- \`config/ProductionConfigValidatorTest\`
-- \`service/AuthServiceTest\`, \`HistoryServiceTest\`, \`PlaylistServiceTest\`, \`ProfileServiceTest\`
-- \`service/RecommendationEvaluationTest\`, \`RecommendationServiceTest\`, \`SearchServiceTest\`, \`StudyPlannerServiceTest\`
+- `ApiIntegrationTest`, `BackendApplicationTests`
+- `client/GroqClientTest`, `client/YouTubeClientTest`
+- `config/ProductionConfigValidatorTest`
+- `service/AuthServiceTest`, `HistoryServiceTest`, `PlaylistServiceTest`, `ProfileServiceTest`
+- `service/RecommendationEvaluationTest`, `RecommendationServiceTest`, `SearchServiceTest`, `StudyPlannerServiceTest`
 
 Priorities:
 - Controller/security contract and DTO validation.
@@ -227,7 +227,7 @@ Never commit real API keys, JWT secrets, passwords or production database creden
 
 Run from the corresponding project directory:
 
-\`\`\`bash
+```bash
 # Frontend
 cd frontend
 npm ci
@@ -240,11 +240,11 @@ cd backend
 ./mvnw test
 # If the wrapper is unavailable:
 mvn test
-\`\`\`
+```
 
-On Windows, use \`mvnw.cmd test\` if the Maven wrapper is present. Use the repository's checked-in lockfile; do not use \`npm install\` as a substitute for reproducible CI installation unless dependency changes are intended.
+On Windows, use `mvnw.cmd test` if the Maven wrapper is present. Use the repository's checked-in lockfile; do not use `npm install` as a substitute for reproducible CI installation unless dependency changes are intended.
 
-For focused Vitest runs, pass the target test filename to the configured test script. For Maven, use \`-Dtest=ClassName test\` to run a focused class.
+For focused Vitest runs, pass the target test filename to the configured test script. For Maven, use `-Dtest=ClassName test` to run a focused class.
 
 ## 11. Test data and environment control
 
@@ -305,7 +305,7 @@ Report totals for Pass, Fail, Not Run and Blocked separately. A test case is Pas
 When an endpoint, DTO, database migration, provider integration, authentication rule or user journey changes:
 1. Update the API/data/security documentation if its contract changes.
 2. Add or update unit and integration tests.
-3. Update the relevant cases in \`TEST_CASES.md\`.
+3. Update the relevant cases in `TEST_CASES.md`.
 4. Re-run impacted suites and the full regression set.
-5. Record confirmed defects and evidence in \`BUG_REPORT.md\`.
-6. Reassess release readiness in \`QUALITY_ASSURANCE.md\`.
+5. Record confirmed defects and evidence in `BUG_REPORT.md`.
+6. Reassess release readiness in `QUALITY_ASSURANCE.md`.
