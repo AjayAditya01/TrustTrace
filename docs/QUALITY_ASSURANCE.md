@@ -138,7 +138,7 @@ These are manual viewport checks unless browser automation is added to the proje
 
 ## 10. API reliability and error handling
 
-- Confirm each endpoint's method, path, access rule, request DTO, response schema and status code against \`docs/API_DOCUMENTATION.md\`.
+- Confirm each endpoint's method, path, access rule, request DTO, response schema and status code against `docs/API_DOCUMENTATION.md`.
 - Test validation errors, malformed JSON, unknown IDs and ownership failures.
 - Confirm 401 and 403 responses are distinct and do not leak private details.
 - Confirm 400 responses identify invalid input without exposing internals.
@@ -154,7 +154,7 @@ These are manual viewport checks unless browser automation is added to the proje
 - Verify Hibernate schema validation succeeds against the migrated schema.
 - Test unique email, search cache key and per-user/video notes constraints.
 - Verify playlist-item foreign key and cascade delete behavior.
-- Test user ownership checks for tables whose \`user_id\` is enforced by application logic rather than a database foreign key.
+- Test user ownership checks for tables whose `user_id` is enforced by application logic rather than a database foreign key.
 - Verify history, notes and planner records remain isolated by user.
 - Run compatibility checks against PostgreSQL; H2 is not a substitute for PostgreSQL release validation.
 - Verify transaction rollback for failed multi-step operations.
@@ -178,25 +178,25 @@ These are manual viewport checks unless browser automation is added to the proje
 Repository inspection identified the following suites:
 
 **Frontend (6 files):**
-- \`AuthFlow.test.jsx\`
-- \`Discover.test.jsx\`
-- \`PlaylistsAndLearning.test.jsx\`
-- \`Profile.test.jsx\`
-- \`StudyPlanner.test.jsx\`
-- \`WatchAndAi.test.jsx\`
+- `AuthFlow.test.jsx`
+- `Discover.test.jsx`
+- `PlaylistsAndLearning.test.jsx`
+- `Profile.test.jsx`
+- `StudyPlanner.test.jsx`
+- `WatchAndAi.test.jsx`
 
-Tooling: Vitest, React Testing Library, user-event, jest-dom and jsdom. The frontend package scripts include \`test\`, \`lint\` (Oxlint) and \`build\`.
+Tooling: Vitest, React Testing Library, user-event, jest-dom and jsdom. The frontend package scripts include `test`, `lint` (Oxlint) and `build`.
 
 **Backend (13 classes):**
-- \`ApiIntegrationTest\`, \`BackendApplicationTests\`
-- \`GroqClientTest\`, \`YouTubeClientTest\`
-- \`ProductionConfigValidatorTest\`
-- \`AuthServiceTest\`, \`HistoryServiceTest\`, \`PlaylistServiceTest\`, \`ProfileServiceTest\`
-- \`RecommendationEvaluationTest\`, \`RecommendationServiceTest\`, \`SearchServiceTest\`, \`StudyPlannerServiceTest\`
+- `ApiIntegrationTest`, `BackendApplicationTests`
+- `GroqClientTest`, `YouTubeClientTest`
+- `ProductionConfigValidatorTest`
+- `AuthServiceTest`, `HistoryServiceTest`, `PlaylistServiceTest`, `ProfileServiceTest`
+- `RecommendationEvaluationTest`, `RecommendationServiceTest`, `SearchServiceTest`, `StudyPlannerServiceTest`
 
 Tooling: Java 21, Maven, JUnit 5, Spring Boot Test, Mockito and MockRestServiceServer.
 
-The presence of these files is not a test result. Run the commands in \`TESTING_STRATEGY.md\` and attach actual output before marking release checks complete.
+The presence of these files is not a test result. Run the commands in `TESTING_STRATEGY.md` and attach actual output before marking release checks complete.
 
 ## 14. Regression checklist
 
@@ -254,10 +254,10 @@ A release is ready only when the relevant items are verified and evidence is att
 - [ ] Correct release commit and branch identified.
 - [ ] No unreviewed changes or accidental secrets in diff.
 - [ ] Frontend dependencies install reproducibly from lockfile.
-- [ ] \`npm test\` passes.
-- [ ] \`npm run lint\` passes or accepted warnings are documented.
-- [ ] \`npm run build\` succeeds.
-- [ ] Backend \`mvn test\` succeeds.
+- [ ] `npm test` passes.
+- [ ] `npm run lint` passes or accepted warnings are documented.
+- [ ] `npm run build` succeeds.
+- [ ] Backend `mvn test` succeeds.
 - [ ] No unexpected generated files or local configuration committed.
 
 ### Functional and regression
