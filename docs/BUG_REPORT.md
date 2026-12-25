@@ -7,7 +7,7 @@
 
 Use the identifier:
 
-\`TT-[AREA]-[NNN]\`
+`TT-[AREA]-[NNN]`
 
 Suggested area codes:
 
@@ -25,7 +25,7 @@ Suggested area codes:
 | PERF | Performance and scalability |
 | SEC | Security and privacy |
 
-Example identifier: \`TT-AUTH-001\`. Assign the next available number within the area. Do not reuse an identifier.
+Example identifier: `TT-AUTH-001`. Assign the next available number within the area. Do not reuse an identifier.
 
 ## 2. Severity classification
 
@@ -57,7 +57,7 @@ Severity and priority are related but not interchangeable. For example, a low-se
 
 Every confirmed defect should include:
 
-- **Bug ID:** \`TT-[AREA]-[NNN]\`
+- **Bug ID:** `TT-[AREA]-[NNN]`
 - **Title:** Short, specific statement of observed failure.
 - **Feature/module:** Affected TrustTrace area.
 - **Environment:** Build/commit SHA, branch, OS, browser/version, viewport, Java/Node version where relevant, backend profile and database type/version.
@@ -103,12 +103,12 @@ Evidence should demonstrate the reported behavior and be reproducible by another
 
 ## 7. Defect lifecycle
 
-\`\`\`text
+```text
 New -> Triaged -> In Progress -> Fixed -> Ready for Retest -> Verified
   |        |           |                         |
   |        +-> Deferred / Won't Fix              +-> Reopened (if still failing)
   +-> Need Information
-\`\`\`
+```
 
 - **New:** Report submitted; not yet validated.
 - **Triaged:** Reproduction and impact reviewed; severity/priority assigned.
@@ -128,7 +128,7 @@ The following are test risks inferred from integration boundaries and documented
 1. **External API availability/quota:** YouTube or Groq may return quota, rate-limit, timeout or 5xx responses. Verify controlled error mapping and UI recovery.
 2. **JWT expiry and logout semantics:** The API is stateless and no server-side logout/revocation route is documented. Verify client state clearing and token-expiry handling; do not describe this architectural choice alone as a defect.
 3. **H2/PostgreSQL differences:** H2-based tests may not expose PostgreSQL-specific migration, type or query issues. Verify against PostgreSQL before release.
-4. **Ownership checks:** Database schema documentation notes that several \`user_id\` columns are application ownership fields rather than SQL foreign keys. Exercise authorization at service/API level.
+4. **Ownership checks:** Database schema documentation notes that several `user_id` columns are application ownership fields rather than SQL foreign keys. Exercise authorization at service/API level.
 5. **AI response variability:** Live model output is nondeterministic. Validate response schema and fallback behavior instead of exact prose.
 6. **Embedded video availability:** Playback can depend on YouTube availability, embed permissions, browser policies and network. Capture the exact failure source before assigning a product defect.
 
